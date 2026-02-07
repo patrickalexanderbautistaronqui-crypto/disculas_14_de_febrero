@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>14 de Febrero 💔</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    background:linear-gradient(180deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Corazones flotando */
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,0.7);
+    animation:float 6s linear infinite;
+    font-size:20px;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) scale(1); opacity:1;}
+    100%{transform:translateY(-10vh) scale(1.5); opacity:0;}
+}
+
+/* Contenedor */
+.container{
+    position:relative;
+    z-index:2;
+    padding:40px;
+}
+
+/* Botones */
+button{
+    margin:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#ff4d6d;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{
+    background:#ff1e56;
+    transform:scale(1.05);
+}
+
+/* Secciones */
+.section{
+    display:none;
+    animation:fade .8s;
+}
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+p{
+    font-size:18px;
+    max-width:600px;
+    margin:0 auto;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PAGINA PRINCIPAL -->
+<div class="section" id="home" style="display:block;">
+    <h1>💔 14 de Febrero</h1>
+    <p>
+        No es una dedicatoria perfecta…  
+        es lo que queda cuando el amor no se cuida a tiempo.
+    </p>
+    <br>
+    <button onclick="show('p1')">Lo que siento</button>
+    <button onclick="show('p2')">Lo que perdí</button>
+    <button onclick="show('p3')">Lo que callé</button>
+    <button onclick="show('p4')">Si volviera el tiempo</button>
+    <button onclick="show('p5')">Para ti</button>
+</div>
+
+<!-- PAGINA 1 -->
+<div class="section" id="p1">
+    <h1>💔 Lo que siento</h1>
+    <p>
+        Me arrepiento de no haberte cuidado cuando te tenía,  
+        de creer que siempre ibas a estar,  
+        de no decir “te amo” cuando debía.
+    </p>
+    <button onclick="show('home')">Volver</button>
+</div>
+
+<!-- PAGINA 2 -->
+<div class="section" id="p2">
+    <h1>🥀 Lo que perdí</h1>
+    <p>
+        Perdí tus mensajes, tus risas,  
+        la forma en que mi mundo se calmaba contigo.  
+        Perdí a alguien que valía más que mi orgullo.
+    </p>
+    <button onclick="show('home')">Volver</button>
+</div>
+
+<!-- PAGINA 3 -->
+<div class="section" id="p3">
+    <h1>🤍 Lo que callé</h1>
+    <p>
+        Callé mis miedos, mis errores,  
+        pensando que el silencio arreglaba todo.  
+        Hoy sé que el silencio también rompe corazones.
+    </p>
+    <button onclick="show('home')">Volver</button>
+</div>
+
+<!-- PAGINA 4 -->
+<div class="section" id="p4">
+    <h1>⏳ Si volviera el tiempo</h1>
+    <p>
+        Te elegiría otra vez,  
+        pero esta vez sin dudas,  
+        sin excusas,  
+        sin dejarte ir.
+    </p>
+    <button onclick="show('home')">Volver</button>
+</div>
+
+<!-- PAGINA 5 -->
+<div class="section" id="p5">
+    <h1>❤️ Para ti</h1>
+    <p>
+        Tal vez ya no soy parte de tu vida,  
+        pero siempre serás parte de mi historia.  
+        Feliz 14 de febrero…  
+        donde sea que estés.
+    </p>
+    <button onclick="show('home')">Volver</button>
+</div>
+
+</div>
+
+<script>
+function show(id){
+    document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+    document.getElementById(id).style.display='block';
+}
+
+/* Generar corazones */
+setInterval(()=>{
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.innerHTML='❤';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(Math.random()*20+10)+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
